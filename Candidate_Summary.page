@@ -1,0 +1,35 @@
+<apex:page controller="CandidateSummaryController" showHeader="true" sidebar="false" >
+    <apex:pageBlock title="Candidate Summary">
+        <apex:pageBlockTable value="{!rows}" var="r">
+            <apex:column headerValue="Candidate Name">
+                <apex:outputLink value="/{!r.candidateId}">{!r.name}</apex:outputLink>
+            </apex:column>
+
+            <apex:column headerValue="LinkedIn">
+                <apex:outputLink rendered="{!NOT(ISBLANK(r.linkedinUrl))}" value="{!r.linkedinUrl}" target="_blank">
+                    <img src="/img/icon/link.png" alt="LinkedIn" style="height:16px;"/>
+                </apex:outputLink>
+            </apex:column>
+
+            <apex:column headerValue="Trailblazer">
+                <apex:outputLink rendered="{!NOT(ISBLANK(r.trailblazerUrl))}" value="{!r.trailblazerUrl}" target="_blank">
+                    <img src="/img/icon/user.png" alt="Trailblazer" style="height:16px;"/>
+                </apex:outputLink>
+            </apex:column>
+
+            <apex:column value="{!r.overallRating}" headerValue="Overall Rating"/>
+            <apex:column value="{!r.totalCerts}" headerValue="Total Certifications"/>
+            <apex:column value="{!r.totalSkills}" headerValue="Total Skills"/>
+            <apex:column value="{!r.topSkillsWithRating}" headerValue="Top Skill(s) with Rating"/>
+            <apex:column value="{!r.totalEvaluatedDays}" headerValue="Total Evaluated Days"/>
+
+            <apex:column headerValue="Last Evaluation Task">
+                <apex:outputLink rendered="{!NOT(ISBLANK(r.lastEvalTaskUrl))}" value="{!r.lastEvalTaskUrl}">{!r.lastEvalTaskName}</apex:outputLink>
+                <apex:outputText rendered="{!ISBLANK(r.lastEvalTaskUrl)}">-</apex:outputText>
+            </apex:column>
+
+            <apex:column value="{!r.evaluationStatus}" headerValue="Evaluation Status"/>
+        </apex:pageBlockTable>
+    </apex:pageBlock>
+</apex:page>
+                 
